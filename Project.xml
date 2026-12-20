@@ -245,7 +245,7 @@
 		<haxelib name="hxvlc" unless="linux" />
 	</section>
 	<haxelib name="hxdiscord_rpc" if="DISCORD_ALLOWED" />
-	<haxelib name="hxWindowColorMode" />
+	<haxelib name="hxWindowColorMode" if="windows" />
 
 	<haxelib name="flxanimate" />
 
