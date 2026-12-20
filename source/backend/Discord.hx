@@ -1,6 +1,6 @@
 package backend;
 
-#if DISCORD_ALLOWED
+#if (DISCORD_ALLOWED && !mobile)
 import Sys.sleep;
 import sys.thread.Thread;
 import lime.app.Application;
@@ -13,10 +13,9 @@ import flixel.util.FlxStringUtil;
 class DiscordClient
 {
 	public static var isInitialized:Bool = false;
-	private inline static final _defaultID:String = "1272667686081527838";
+	private inline static final _defaultID:String = "1409535854413615135";
 	public static var clientID(default, set):String = _defaultID;
 	private static var presence:DiscordPresence = new DiscordPresence();
-	// hides this field from scripts and reflection in general
 	@:unreflective private static var __thread:Thread;
 
 	public static function check()
@@ -47,9 +46,9 @@ class DiscordClient
 		final discriminator = cast (request[0].discriminator, String);
 
 		var message = '(Discord) Connected to User ';
-		if (discriminator != '0') //Old discriminators
+		if (discriminator != '0')
 			message += '($user#$discriminator)';
-		else //New Discord IDs/Discriminator system
+		else
 			message += '($user)';
 
 		trace(message);
@@ -90,7 +89,6 @@ class DiscordClient
 						Discord.RunCallbacks();
 					}
 
-					// Wait 1 second until the next loop...
 					Sys.sleep(1.0);
 				}
 			});
@@ -98,7 +96,7 @@ class DiscordClient
 		isInitialized = true;
 	}
 
-	public static function changePresence(details:String = 'In the Menus', ?state:String, ?smallImageKey:String, ?hasStartTimestamp:Bool, ?endTimestamp:Float, largeImageKey:String = 'icon')
+	public static function changePresence(details:String = 'In the Menus', ?state:String, ?smallImageKey:String = 'pequeno', ?hasStartTimestamp:Bool, ?endTimestamp:Float, largeImageKey:String = 'grande')
 	{
 		var startTimestamp:Float = 0;
 		if (hasStartTimestamp) startTimestamp = Date.now().getTime();
