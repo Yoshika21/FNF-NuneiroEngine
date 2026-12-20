@@ -24,6 +24,9 @@ import lime.app.Application;
 #if (linux || mac)
 import lime.graphics.Image;
 #end
+#if windows
+import hxwindowmode.WindowColorMode;
+#end
 
 
 #if (linux && !debug)
@@ -283,6 +286,11 @@ class Main extends Sprite
 		gameObject._customSoundTray = mikolka.vslice.components.FunkinSoundTray;
 
 		addChild(gameObject);
+
+		#if windows
+		WindowColorMode.setWindowBorderColor([120, 12, 12], true, true);
+		WindowColorMode.redrawWindowHeader();
+		#end
 
 		trace("Finishing up..");
 		debugDisplay = new FunkinDebugDisplay(10, 10, 0xFFFFFF);
