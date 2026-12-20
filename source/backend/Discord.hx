@@ -96,7 +96,7 @@ class DiscordClient
 		isInitialized = true;
 	}
 
-	public static function changePresence(details:String = 'In the Menus', ?state:String, ?smallImageKey:String = 'pequeno', ?hasStartTimestamp:Bool, ?endTimestamp:Float, largeImageKey:String = 'grande')
+	public static function changePresence(details:String = 'No menu principal', ?state:String, ?smallImageKey:String, ?hasStartTimestamp:Bool, ?endTimestamp:Float, largeImageKey:String = 'nuno_large')
 	{
 		var startTimestamp:Float = 0;
 		if (hasStartTimestamp) startTimestamp = Date.now().getTime();
@@ -106,7 +106,7 @@ class DiscordClient
 		presence.details = details;
 		presence.smallImageKey = smallImageKey;
 		presence.largeImageKey = largeImageKey;
-		presence.largeImageText = 'Engine Version: ${MainMenuState.pSliceVersion} (${MainMenuState.psychEngineVersion})';
+		presence.largeImageText = 'Jogando VS Nuneiro';
 		// Obtained times are in milliseconds so they are divided so Discord can use it
 		presence.startTimestamp = Std.int(startTimestamp / 1000);
 		presence.endTimestamp = Std.int(endTimestamp / 1000);
