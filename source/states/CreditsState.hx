@@ -42,7 +42,7 @@ class CreditsState extends MusicBeatState
 
 		var defaultList:Array<Array<String>> = [ //Name - Icon name - Description - Link - BG Color
 			["Vs. Nuneiro Team"],
-			["Nuneiro",				"nunero",			"artist and Director",										"https://www.youtube.com/@NuneiroDragon",							"8c0707"],
+			["Nuneiro",				"nunero",			"artist and Director",										"https://x.com/Nune1ro",							"8c0707"],
 			["Sebastian",			"venezuelano",		"artist, chromatic maker and animator",						"https://x.com/torrezz_2970",										"ff6b08"],
 			["Shiro",				"shiro",			"artist",													"https://x.com/NinandaS2",											"8a0c1f"],
 			["Lucas",				"lucasmega",		"artist",													"",																	"a428de"],
