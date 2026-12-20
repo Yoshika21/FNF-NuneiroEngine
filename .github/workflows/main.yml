@@ -12,7 +12,7 @@ jobs:
     uses: ./.github/workflows/dependencies.yml
     with:
       os: macos-15
-      CACHE_NAME: P-Slice.1.0.mobile-cachev2
+      CACHE_NAME: P-Slice.1.0.mobile-cachev3
       setupScript: sh ./setup/mobile.sh
   BuildDesktopCache:
     name: Build Caches
@@ -21,7 +21,7 @@ jobs:
     with:
       os: ubuntu-24.04
       setupScript: sh ./setup/unix.sh
-      CACHE_NAME: P-Slice.1.0.desktop-cachev2
+      CACHE_NAME: P-Slice.1.0.desktop-cachev3
   BuildMacos:
     name: macos
     needs: BuildMobileCache
@@ -29,9 +29,9 @@ jobs:
     uses: ./.github/workflows/mac-universal.yml
     with:
       exportPath: macos
-      cachePath: P-Slice.1.0.build-macosv2
-      cacheLibrariesPath: P-Slice.1.0.mobile-cachev2
-      artifactName: P-Slice.1.0.macosv2
+      cachePath: P-Slice.1.0.build-macosv3
+      cacheLibrariesPath: P-Slice.1.0.mobile-cachev3
+      artifactName: P-Slice.1.0.macosv3
       artifactPath: export/release/macos/bin/*
   BuildDesktop:
     name: Build Desktop
